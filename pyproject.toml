@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eduarm-raspberry-controller"
+version = "0.1.0"
+description = "Outils Python pour tester le HAT Raspberry Pi EduArm"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "gpiozero>=2.0",
+    "python-can>=4.3",
+]
+
+[project.scripts]
+eduarm = "app.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

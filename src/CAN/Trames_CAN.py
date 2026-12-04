@@ -31,17 +31,17 @@ x3:
     - 1111 1111  Blink leds
 
 """
-
+import struct
 
 #-----------------------------------------------
 # ID 
 #-----------------------------------------------
 
 id_broadcast = {
-    "stop"        : 0x000,
-    "desactivate" : 0x001,
-    "set_angle"   : 0x002,
-    "led"         : 0x003,
+    "stop"        : 0x0F,
+    "desactivate" : 0x01F,
+    "set_angle"   : 0x02F,
+    "led"         : 0x03F,
 }
 
 id_individual = {
@@ -80,3 +80,24 @@ playload_led = {
     "blue"  : 0x01,
     "blink" : 0xFF
 }
+
+# Angles disponibles (degrés, relatifs à la position actuelle) et vitesses (micro-pas/s)
+angles_deg = range(-180, 181, 5)
+speeds_sps = [250, 500, 1000, 2000, 4000]
+
+
+def build_move_payload(angle_deg, speed_sps):
+    # 4 octets angle (int32, millidegrés) + 4 octets vitesse (uint32) + 4 octets à 0
+    return struct.pack("<iI4x", angle_deg * 1000, speed_sps)
+
+
+# Clés de la forme "20deg_1000sps" ou "-45deg_500sps"
+playload_move = {
+    f"{angle}deg_{speed}sps": build_move_payload(angle, speed)
+    for angle in angles_deg
+    for speed in speeds_sps
+}
+
+slot_20deg_1000ps = struct.pack("<iI2x", 180 * 1000, 4000)
+playload_move["all_20deg_1000ps"] = slot_20deg_1000ps * 6 + bytes(4)
+

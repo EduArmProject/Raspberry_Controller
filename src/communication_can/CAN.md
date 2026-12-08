@@ -44,7 +44,9 @@ sudo ip link set can0 up type can bitrate 1000000
 - CAN-FD (1 Mbit/s en arbitrage, 5 Mbit/s en données) :
 
 ```bash
+sudo ip link set can0 down
 sudo ip link set can0 up type can bitrate 1000000 dbitrate 5000000 fd on
+sudo ip link set can0 up
 ```
 ### 4. Test rapide sans Python :
 

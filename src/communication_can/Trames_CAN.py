@@ -21,9 +21,13 @@ x127 --> heartbeat
 ---------------------------------
 Playload Field 
 
-x0 : 
-x1 :
+x0 : /
+x1 : /
 x2:
+    10 octets par moteurs (x6) + 4 octets à 0:
+    -4 octets angle
+    -4 octets vitesse
+    -2 octets à 0
 x3:
     1 seul octet  trois options
     - 0000 0000  Allummer led verte

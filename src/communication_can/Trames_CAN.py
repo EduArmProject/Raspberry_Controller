@@ -85,17 +85,27 @@ playload_led = {
     "blink" : 0xFF
 }
 
-# Angles disponibles (degrés, relatifs à la position actuelle) et vitesses (micro-pas/s)
+
+MOTOR_COUNT = 6
+SLOT_SIZE = 10
+MOVE_SIZE = 12
+MOVE_ALL_SIZE = 64
+
+# Playload for motors
+# angle int32 + speed uint32 + 2 byte at 0
+def format_playload_motor(angle_deg, speed_sps):
+    angle_mdeg = int(round(angle_deg * 1000))
+    return struct.pack("<iI2x", angle_mdeg, int(speed_sps))
+
+"""
 angles_deg = range(-180, 181, 5)
 speeds_sps = [250, 500, 1000, 2000, 4000]
 
 
 def build_move_payload(angle_deg, speed_sps):
-    # 4 octets angle (int32, millidegrés) + 4 octets vitesse (uint32) + 4 octets à 0
     return struct.pack("<iI4x", angle_deg * 1000, speed_sps)
 
 
-# Clés de la forme "20deg_1000sps" ou "-45deg_500sps"
 playload_move = {
     f"{angle}deg_{speed}sps": build_move_payload(angle, speed)
     for angle in angles_deg
@@ -105,3 +115,4 @@ playload_move = {
 slot_20deg_1000ps = struct.pack("<iI2x", 180 * 1000, 4000)
 playload_move["all_20deg_1000ps"] = slot_20deg_1000ps * 6 + bytes(4)
 
+"""

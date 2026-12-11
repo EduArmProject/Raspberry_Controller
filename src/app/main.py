@@ -82,8 +82,8 @@ def run_can(args):
     # Listen mode: read the bus until Ctrl+C
     if args.action == "listen":
         try:
-            with CanBus() as can_bus:
-                can_bus.listen()
+            c = CanBus()
+            c.listen()
         except KeyboardInterrupt:
             print("\nStopped listening")
         return
@@ -121,9 +121,8 @@ def run_can(args):
     if args.dry_run:
         return
 
-    with CanBus() as can_bus:
-        if not can_bus.send_message(msg.message):
-            raise SystemExit(1)
+    c = CanBus()
+    c.send_message(msg.message)
 
 
 def main():

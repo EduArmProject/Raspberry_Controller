@@ -30,6 +30,9 @@ if __name__ == "__main__":
     msg.print_message_can()
     
     c = CanBus()
+
+    c.send_message(msg.message)
+
     moves = {
     1: (20, 1000),
     2: (-45, 2000),
@@ -38,8 +41,8 @@ if __name__ == "__main__":
     5: (-10, 1000),
     6: (30, 2500),
     }
-    Message("set_angle", moves=moves).print_message_can()
-    c.send_message(Message("set_angle", moves=moves).message)
+    #Message("set_angle", moves=moves).print_message_can()
+    #c.send_message(Message("set_angle", moves=moves).message)
     
     #send_trame_can(id, data)
     #send_trame_can("set_angle", "all_20deg_1000ps")
